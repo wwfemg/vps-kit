@@ -127,12 +127,10 @@ ask_inputs() {
 # ---- 2. 系统优化 (BBR) ----
 enable_bbr() {
   log "启用 BBR..."
-  touch /etc/sysctl.conf
-  sed -i '/net.core.default_qdisc/d' /etc/sysctl.conf
-  sed -i '/net.ipv4.tcp_congestion_control/d' /etc/sysctl.conf
-  echo "net.core.default_qdisc=fq" >> /etc/sysctl.conf
-  echo "net.ipv4.tcp_congestion_control=bbr" >> /etc/sysctl.conf
-  sysctl -p >/dev/null 2>&1 || true
+  # Debian 13 开机不读 /etc/sysctl.conf，只读 /etc/sysctl.d/*.conf
+  printf '%s\n' "net.core.default_qdisc=fq" "net.ipv4.tcp_congestion_control=bbr" \
+    > /etc/sysctl.d/99-bbr.conf
+  sysctl -p /etc/sysctl.d/99-bbr.conf >/dev/null 2>&1 || true
 }
 
 # ---- 3. 基础依赖 + 防火墙 ----
