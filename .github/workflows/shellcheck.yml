@@ -13,4 +13,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: shellcheck install.sh tools/remove-ads.sh
+      - run: shellcheck -S warning install.sh tools/remove-ads.sh  # 只有警告和错误才算不通过

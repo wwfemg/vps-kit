@@ -533,8 +533,7 @@ setup_cert_links() {
 
 wait_for_cert() {
   log "等待证书签发..."
-  local i
-  for i in $(seq 1 30); do
+  for _ in $(seq 1 30); do
     if ss -tln 2>/dev/null | grep -q ':443' \
        && find /var/lib/caddy/.local/share/caddy/certificates -name "${DOMAIN}.crt" 2>/dev/null | grep -q .; then
       log "证书已签发。"; return 0
